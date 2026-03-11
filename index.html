@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Claude Code — Setup Guide</title>
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --card: #ffffff;
+      --accent: #7c6ef5;
+      --accent-light: #ede9ff;
+      --text: #1a1a1a;
+      --muted: #7a7a7a;
+      --border: #e8e4de;
+      --step-num: #d4cff5;
+      --green: #4caf89;
+      --green-light: #e6f5ef;
+      --code-bg: #f0edf8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* RTL support for Hebrew */
+    body[dir="rtl"] {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Arial Hebrew', 'David', sans-serif;
+    }
+
+    /* ─── Header ─────────────────────────────────────── */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Language Toggle */
+    .lang-toggle {
+      display: flex;
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* OS Toggle */
+    .os-toggle {
+      display: flex;
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .os-btn {
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .os-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* ─── Hero ───────────────────────────────────────── */
+    .hero {
+      max-width: 680px;
+      margin: 48px auto 0;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* ─── Steps ──────────────────────────────────────── */
+    .steps {
+      max-width: 680px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 28px;
+      position: relative;
+      transition: box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .step-num {
+      min-width: 44px;
+      height: 44px;
+      background: var(--step-num);
+      color: var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .step-title {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.3;
+      padding-top: 10px;
+    }
+
+    .step-body {
+      font-size: 15px;
+      color: #3a3a3a;
+      margin-bottom: 20px;
+    }
+
+    .step-body p + p {
+      margin-top: 10px;
+    }
+
+    /* Visual hint blocks */
+    .hint-box {
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hint-icon {
+      font-size: 18px;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    /* Code block */
+    .code-block {
+      background: var(--code-bg);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-text {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn.copied { background: var(--green); }
+
+    /* Action button */
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 12px 22px;
+      background: var(--accent);
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .action-btn:hover { opacity: 0.88; }
+
+    /* Screenshot placeholder */
+    .screenshot {
+      margin-top: 18px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .screenshot-bar {
+      background: #e8e4de;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-red   { background: #ff5f57; }
+    .dot-yel   { background: #febc2e; }
+    .dot-grn   { background: #28c840; }
+
+    .screenshot-body {
+      background: #1e1e2e;
+      padding: 18px 20px;
+      font-family: 'SF Mono', 'Menlo', monospace;
+      font-size: 13px;
+      color: #cdd6f4;
+      line-height: 1.7;
+    }
+
+    .screenshot-body .prompt { color: #a6e3a1; }
+    .screenshot-body .cmd    { color: #cba6f7; }
+    .screenshot-body .out    { color: #7f849c; }
+    .screenshot-body .success{ color: #a6e3a1; }
+
+    /* Success card */
+    .success-card {
+      background: var(--green-light);
+      border-color: #b2dfce;
+    }
+
+    .success-card .step-num {
+      background: #c2f0de;
+      color: var(--green);
+    }
+
+    /* OS-specific sections */
+    .os-mac, .os-win { display: none; }
+    .os-mac.show, .os-win.show { display: block; }
+
+    /* Language-specific text */
+    [data-en], [data-he] { display: none; }
+    .lang-en [data-en] { display: block; }
+    .lang-he [data-he] { display: block; }
+    .lang-en span[data-en] { display: inline; }
+    .lang-he span[data-he] { display: inline; }
+
+    /* Divider connector */
+    .connector {
+      width: 2px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 { font-size: 26px; }
+      .step-card { padding: 20px; }
+      .header-inner { justify-content: center; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+<!-- ─── Header ──────────────────────────────────────── -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">✦</div>
+      <span class="logo-text">
+        <span data-en>Claude Code Setup</span>
+        <span data-he>התקנת Claude Code</span>
+      </span>
+    </div>
+    <div class="controls">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('he')">עב</button>
+      </div>
+      <div class="os-toggle">
+        <button class="os-btn active" onclick="setOS('mac')">&#63743; Mac</button>
+        <button class="os-btn" onclick="setOS('win')">⊞ Windows</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── Hero ─────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">
+    <span data-en>5 steps · ~10 minutes</span>
+    <span data-he>5 שלבים · כ-10 דקות</span>
+  </div>
+  <h1>
+    <span data-en>Set up Claude Code<br/>on your computer</span>
+    <span data-he>הגדרת Claude Code<br/>על המחשב שלך</span>
+  </h1>
+  <p>
+    <span data-en>Follow these steps before our session. No tech experience needed — just go one step at a time.</span>
+    <span data-he>עקבו אחרי השלבים האלה לפני המפגש. אין צורך בניסיון טכני — פשוט לכו שלב אחר שלב.</span>
+  </p>
+</section>
+
+<!-- ─── Steps ─────────────────────────────────────────── -->
+<div class="steps">
+
+  <!-- ──── STEP 1 ──── -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-title">
+        <span data-en>Create a Claude account</span>
+        <span data-he>צרו חשבון Claude</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <p data-en>Go to <strong>claude.ai</strong> and sign up for free. If you already have an account, just log in.</p>
+      <p data-he>היכנסו לאתר <strong>claude.ai</strong> והירשמו בחינם. אם כבר יש לכם חשבון, פשוט התחברו.</p>
+      <p data-en style="margin-top:12px;">Once you're in, you'll need a <strong>Pro</strong> subscription to use Claude Code. It costs $20/month and you can cancel anytime.</p>
+      <p data-he style="margin-top:12px;">לאחר ההרשמה, תזדקקו למנוי <strong>Pro</strong> כדי להשתמש ב-Claude Code. העלות היא 20$ לחודש וניתן לבטל בכל עת.</p>
+    </div>
+    <a class="action-btn" href="https://claude.ai" target="_blank">
+      <span data-en>Open claude.ai</span>
+      <span data-he>פתחו את claude.ai</span>
+      ↗
+    </a>
+    <div class="hint-box" style="margin-top:16px;">
+      <span class="hint-icon">💡</span>
+      <span>
+        <span data-en>Use the same email you check regularly — you'll get a confirmation link there.</span>
+        <span data-he>השתמשו באימייל שאתם בודקים באופן קבוע — תקבלו שם קישור אישור.</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="connector"></div>
+
+  <!-- ──── STEP 2 ──── -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-title">
+        <span data-en>Install Node.js</span>
+        <span data-he>התקינו Node.js</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <p data-en>Claude Code needs a small program called Node.js to run. Click the button below to download it, then open the file and follow the installer — just keep clicking "Continue".</p>
+      <p data-he>Claude Code צריך תוכנית קטנה בשם Node.js כדי לפעול. לחצו על הכפתור למטה להורדה, פתחו את הקובץ ועקבו אחרי ההתקנה — פשוט המשיכו ללחוץ "המשך".</p>
+    </div>
+
+    <!-- Mac version -->
+    <div class="os-mac show">
+      <a class="action-btn" href="https://nodejs.org/en/download" target="_blank">
+        <span data-en>Download Node.js for Mac</span>
+        <span data-he>הורידו Node.js למק</span>
+        ↗
+      </a>
+      <div class="hint-box">
+        <span class="hint-icon">🖱️</span>
+        <span>
+          <span data-en>Download the file, open it, and click through the installer. It takes about 1 minute.</span>
+          <span data-he>הורידו את הקובץ, פתחו אותו ולחצו דרך תהליך ההתקנה. זה לוקח כדקה אחת.</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Windows version -->
+    <div class="os-win">
+      <a class="action-btn" href="https://nodejs.org/en/download" target="_blank">
+        <span data-en>Download Node.js for Windows</span>
+        <span data-he>הורידו Node.js לווינדוס</span>
+        ↗
+      </a>
+      <div class="hint-box">
+        <span class="hint-icon">🖱️</span>
+        <span>
+          <span data-en>Download the .msi file, open it, and click "Next" through the installer. Restart your computer when it's done.</span>
+          <span data-he>הורידו את קובץ ה-.msi, פתחו אותו ולחצו "הבא" דרך ההתקנה. הפעילו מחדש את המחשב בסיום.</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"></div>
+
+  <!-- ──── STEP 3 ──── -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div class="step-title">
+        <!-- Mac -->
+        <span class="os-mac show" data-en>Open the Terminal</span>
+        <span class="os-mac show" data-he>פתחו את הטרמינל</span>
+        <!-- Windows -->
+        <span class="os-win" data-en>Open Command Prompt</span>
+        <span class="os-win" data-he>פתחו את שורת הפקודה</span>
+      </div>
+    </div>
+
+    <!-- Mac -->
+    <div class="os-mac show">
+      <div class="step-body">
+        <p data-en>Terminal is a text window that lets you give your computer direct instructions. It looks intimidating but you only need to type one thing.</p>
+        <p data-he>הטרמינל הוא חלון טקסט שמאפשר לכם לתת למחשב הוראות ישירות. זה נראה מאיים אבל תצטרכו להקליד רק דבר אחד.</p>
+      </div>
+      <div class="hint-box">
+        <span class="hint-icon">⌨️</span>
+        <div>
+          <strong>
+            <span data-en>How to open it:</span>
+            <span data-he>איך לפתוח:</span>
+          </strong><br/>
+          <span data-en>Press <strong>Command (⌘) + Space</strong>, type <strong>Terminal</strong>, then press <strong>Enter</strong>.</span>
+          <span data-he>לחצו <strong>Command (⌘) + Space</strong>, הקלידו <strong>Terminal</strong>, ואז לחצו <strong>Enter</strong>.</span>
+        </div>
+      </div>
+      <div class="screenshot">
+        <div class="screenshot-bar">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yel"></div>
+          <div class="dot dot-grn"></div>
+          <span style="font-size:12px;color:#666;margin-left:8px;">Terminal</span>
+        </div>
+        <div class="screenshot-body">
+          <span class="prompt">Last login: Wed Mar 11 09:00:00</span><br/>
+          <span class="prompt">yourname@MacBook ~ %</span> <span style="opacity:0.4">_</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Windows -->
+    <div class="os-win">
+      <div class="step-body">
+        <p data-en>Command Prompt is a text window that lets you give your computer direct instructions. You only need to type one thing.</p>
+        <p data-he>שורת הפקודה היא חלון טקסט שמאפשר לכם לתת למחשב הוראות ישירות. תצטרכו להקליד רק דבר אחד.</p>
+      </div>
+      <div class="hint-box">
+        <span class="hint-icon">⌨️</span>
+        <div>
+          <strong>
+            <span data-en>How to open it:</span>
+            <span data-he>איך לפתוח:</span>
+          </strong><br/>
+          <span data-en>Press <strong>Windows key + R</strong>, type <strong>cmd</strong>, then press <strong>Enter</strong>.</span>
+          <span data-he>לחצו <strong>Windows key + R</strong>, הקלידו <strong>cmd</strong>, ואז לחצו <strong>Enter</strong>.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"></div>
+
+  <!-- ──── STEP 4 ──── -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <div class="step-title">
+        <span data-en>Install Claude Code</span>
+        <span data-he>התקינו את Claude Code</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <p data-en>Copy the command below, paste it into your Terminal window, and press <strong>Enter</strong>. It will take about a minute to finish. You'll see some text scrolling — that's normal.</p>
+      <p data-he>העתיקו את הפקודה למטה, הדביקו אותה בחלון הטרמינל שלכם ולחצו <strong>Enter</strong>. זה ייקח כדקה. תראו טקסט גולל — זה תקין.</p>
+    </div>
+    <div class="code-block">
+      <span class="code-text">npm install -g @anthropic-ai/claude-code</span>
+      <button class="copy-btn" onclick="copyCode(this, 'npm install -g @anthropic-ai/claude-code')">
+        <span data-en>Copy</span>
+        <span data-he>העתק</span>
+      </button>
+    </div>
+    <div class="hint-box">
+      <span class="hint-icon">✅</span>
+      <span>
+        <span data-en>When it's done you'll see the cursor blinking again, ready for your next command. No red error text means it worked.</span>
+        <span data-he>כשזה יסתיים תראו שוב את הסמן מהבהב, מוכן לפקודה הבאה. אם אין טקסט שגיאה אדום — זה עבד.</span>
+      </span>
+    </div>
+    <div class="screenshot">
+      <div class="screenshot-bar">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yel"></div>
+        <div class="dot dot-grn"></div>
+        <span style="font-size:12px;color:#666;margin-left:8px;">Terminal</span>
+      </div>
+      <div class="screenshot-body">
+        <span class="prompt">yourname@MacBook ~ %</span> <span class="cmd">npm install -g @anthropic-ai/claude-code</span><br/>
+        <span class="out">added 847 packages in 42s</span><br/>
+        <span class="success">+ @anthropic-ai/claude-code@1.x.x</span><br/>
+        <span class="prompt">yourname@MacBook ~ %</span> <span style="opacity:0.4">_</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"></div>
+
+  <!-- ──── STEP 5 ──── -->
+  <div class="step-card success-card">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <div class="step-title">
+        <span data-en>Launch Claude Code and log in</span>
+        <span data-he>הפעילו את Claude Code והתחברו</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <p data-en>Type the command below and press <strong>Enter</strong>. A browser window will open asking you to log in with your Claude account. Click <strong>Authorize</strong> — and you're done!</p>
+      <p data-he>הקלידו את הפקודה למטה ולחצו <strong>Enter</strong>. יפתח חלון דפדפן שיבקש להתחבר עם חשבון Claude שלכם. לחצו <strong>אשר</strong> — וסיימתם!</p>
+    </div>
+    <div class="code-block">
+      <span class="code-text">claude</span>
+      <button class="copy-btn" onclick="copyCode(this, 'claude')">
+        <span data-en>Copy</span>
+        <span data-he>העתק</span>
+      </button>
+    </div>
+    <div class="screenshot" style="margin-top:20px;">
+      <div class="screenshot-bar">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yel"></div>
+        <div class="dot dot-grn"></div>
+        <span style="font-size:12px;color:#666;margin-left:8px;">Terminal</span>
+      </div>
+      <div class="screenshot-body">
+        <span class="prompt">yourname@MacBook ~ %</span> <span class="cmd">claude</span><br/>
+        <span class="out">Opening browser for authentication...</span><br/>
+        <span class="success">Logged in as you@email.com</span><br/>
+        <span class="success">Welcome to Claude Code! Type your first message below.</span><br/><br/>
+        <span class="prompt">&gt;</span> <span style="opacity:0.4">_</span>
+      </div>
+    </div>
+    <div class="hint-box" style="background:#d4f0e6;border-color:#a3d9c0;margin-top:20px;">
+      <span class="hint-icon">🎉</span>
+      <span>
+        <span data-en><strong>All done!</strong> Claude Code is installed and ready. See you at the session!</span>
+        <span data-he><strong>סיימתם!</strong> Claude Code מותקן ומוכן. נתראה במפגש!</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ──── Stuck? ──── -->
+  <div class="step-card" style="background:#fffbf0;border-color:#f0e0b0;">
+    <div class="step-header" style="margin-bottom:8px;">
+      <div class="step-num" style="background:#fdf0c0;color:#b07800;">?</div>
+      <div class="step-title">
+        <span data-en>Something not working?</span>
+        <span data-he>משהו לא עובד?</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <p data-en>Don't stress — just stop where you are and we'll fix it together at the session. Take a screenshot of the error and bring it.</p>
+      <p data-he>אל תדאגו — פשוט עצרו איפה שאתם ונתקן יחד במפגש. צלמו את הודעת השגיאה ותביאו אותה.</p>
+    </div>
+  </div>
+
+</div><!-- /steps -->
+
+<!-- ─── Footer ─────────────────────────────────────── -->
+<footer style="text-align:center;padding:32px 24px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);">
+  <span data-en>Made with care for Gil, Shelly & family</span>
+  <span data-he>נעשה באהבה עבור גיל, שלי ומשפחה</span>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.classList.toggle('lang-en', lang === 'en');
+    document.body.classList.toggle('lang-he', lang === 'he');
+    document.body.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  }
+
+  function setOS(os) {
+    document.querySelectorAll('.os-mac, .os-win').forEach(el => el.classList.remove('show'));
+    document.querySelectorAll(`.os-${os}`).forEach(el => el.classList.add('show'));
+    document.querySelectorAll('.os-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.os-btn[onclick="setOS('${os}')"]`).classList.add('active');
+  }
+
+  function copyCode(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const spanEn = btn.querySelector('[data-en]');
+      const spanHe = btn.querySelector('[data-he]');
+      if (spanEn) spanEn.textContent = 'Copied!';
+      if (spanHe) spanHe.textContent = 'הועתק!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        if (spanEn) spanEn.textContent = 'Copy';
+        if (spanHe) spanHe.textContent = 'העתק';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
